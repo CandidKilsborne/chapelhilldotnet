@@ -9,7 +9,7 @@ namespace chapelhilldotnet.Tests.Accessibility;
 /// General accessibility tests to ensure WCAG 2.1 AA compliance across pages
 /// Tests common accessibility patterns and requirements
 /// </summary>
-public class GeneralAccessibilityTests : TestContext
+public class GeneralAccessibilityTests : BunitContext
 {
     public GeneralAccessibilityTests()
     {
@@ -21,7 +21,7 @@ public class GeneralAccessibilityTests : TestContext
     public void NavMenu_HeaderHasRoleBanner()
     {
         // Act
-        IRenderedComponent<NavMenu> cut = RenderComponent<NavMenu>();
+        IRenderedComponent<NavMenu> cut = Render<NavMenu>();
 
         // Assert
         IElement header = cut.Find("header[role='banner']");
@@ -32,7 +32,7 @@ public class GeneralAccessibilityTests : TestContext
     public void NavMenu_NavigationHasAriaLabel()
     {
         // Act
-        IRenderedComponent<NavMenu> cut = RenderComponent<NavMenu>();
+        IRenderedComponent<NavMenu> cut = Render<NavMenu>();
 
         // Assert
         IElement nav = cut.Find("nav");
@@ -45,10 +45,10 @@ public class GeneralAccessibilityTests : TestContext
     public void HomePage_NamedSectionsContainHeadings()
     {
         // Act
-        IRenderedComponent<Home> cut = RenderComponent<Home>();
+        IRenderedComponent<Home> cut = Render<Home>();
 
         // Assert - sections with IDs should contain heading elements
-        IRefreshableElementCollection<IElement> namedSections = cut.FindAll("section[id]");
+        var namedSections = cut.FindAll("section[id]");
         Assert.NotEmpty(namedSections);
 
         foreach (IElement section in namedSections)
@@ -66,7 +66,7 @@ public class GeneralAccessibilityTests : TestContext
     public void HomePage_DecorativeSvgsHaveAriaHidden()
     {
         // Act
-        IRenderedComponent<Home> cut = RenderComponent<Home>();
+        IRenderedComponent<Home> cut = Render<Home>();
 
         // Assert
         string markup = cut.Markup;
@@ -83,10 +83,10 @@ public class GeneralAccessibilityTests : TestContext
     public void HomePage_AllButtonsHaveTypeAttribute()
     {
         // Act
-        IRenderedComponent<Home> cut = RenderComponent<Home>();
+        IRenderedComponent<Home> cut = Render<Home>();
 
         // Assert
-        IRefreshableElementCollection<IElement> buttons = cut.FindAll("button");
+        var buttons = cut.FindAll("button");
         foreach (IElement button in buttons)
         {
             string? type = button.GetAttribute("type");
@@ -99,7 +99,7 @@ public class GeneralAccessibilityTests : TestContext
     public void HomePage_NoImproperTabindex()
     {
         // Act
-        IRenderedComponent<Home> cut = RenderComponent<Home>();
+        IRenderedComponent<Home> cut = Render<Home>();
 
         // Assert
         string markup = cut.Markup;
@@ -114,10 +114,10 @@ public class GeneralAccessibilityTests : TestContext
     public void EventsPage_TimeElementsHaveDatetimeAttribute()
     {
         // Act
-        IRenderedComponent<Events> cut = RenderComponent<Events>();
+        IRenderedComponent<Events> cut = Render<Events>();
 
         // Assert
-        IRefreshableElementCollection<IElement> timeElements = cut.FindAll("time");
+        var timeElements = cut.FindAll("time");
         foreach (IElement time in timeElements)
         {
             string? datetime = time.GetAttribute("datetime");
@@ -132,10 +132,10 @@ public class GeneralAccessibilityTests : TestContext
     public void EventsPage_ExternalLinksHaveSecurityAttributes()
     {
         // Act
-        IRenderedComponent<Events> cut = RenderComponent<Events>();
+        IRenderedComponent<Events> cut = Render<Events>();
 
         // Assert
-        IRefreshableElementCollection<IElement> externalLinks = cut.FindAll("a[target='_blank']");
+        var externalLinks = cut.FindAll("a[target='_blank']");
         foreach (IElement link in externalLinks)
         {
             string? rel = link.GetAttribute("rel");
@@ -148,7 +148,7 @@ public class GeneralAccessibilityTests : TestContext
     public void Footer_HasRoleContentInfo()
     {
         // Act
-        IRenderedComponent<Footer> cut = RenderComponent<Footer>();
+        IRenderedComponent<Footer> cut = Render<Footer>();
 
         // Assert
         IElement footer = cut.Find("footer[role='contentinfo']");
@@ -159,7 +159,7 @@ public class GeneralAccessibilityTests : TestContext
     public void ErrorPage_ErrorMessageHasRoleAlert()
     {
         // Act
-        IRenderedComponent<Error> cut = RenderComponent<Error>();
+        IRenderedComponent<Error> cut = Render<Error>();
 
         // Assert
         IElement alert = cut.Find("div[role='alert']");
@@ -170,7 +170,7 @@ public class GeneralAccessibilityTests : TestContext
     public void ErrorPage_HasAriaLive()
     {
         // Act
-        IRenderedComponent<Error> cut = RenderComponent<Error>();
+        IRenderedComponent<Error> cut = Render<Error>();
 
         // Assert
         IElement alert = cut.Find("div[aria-live='assertive']");
@@ -184,7 +184,7 @@ public class GeneralAccessibilityTests : TestContext
         // This is a simplified test - in practice you'd check each page
 
         // Act
-        IRenderedComponent<Home> cut = RenderComponent<Home>();
+        IRenderedComponent<Home> cut = Render<Home>();
 
         // Assert
         string markup = cut.Markup;

@@ -1,4 +1,5 @@
 using Microsoft.Playwright.NUnit;
+using Microsoft.Playwright;
 using System.Diagnostics;
 using System.Net;
 
@@ -104,5 +105,6 @@ public abstract class BlazorPageTest : PageTest
         // 90 seconds covers cold-start scenarios; warm loads are typically under 3s.
         Page.SetDefaultTimeout(90_000);
         Page.SetDefaultNavigationTimeout(90_000);
+        Assertions.SetDefaultExpectTimeout(90_000);
     }
 }

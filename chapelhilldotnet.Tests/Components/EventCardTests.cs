@@ -4,7 +4,7 @@ using chapelhilldotnet.web.Models;
 
 namespace chapelhilldotnet.Tests.Components;
 
-public class EventCardTests : TestContext
+public class EventCardTests : BunitContext
 {
     [Fact]
     public void EventCard_RendersEventTitle()
@@ -22,7 +22,7 @@ public class EventCardTests : TestContext
         };
 
         // Act
-        var cut = RenderComponent<EventCard>(parameters => parameters
+        var cut = Render<EventCard>(parameters => parameters
             .Add(p => p.Event, testEvent));
 
         // Assert
@@ -49,7 +49,7 @@ public class EventCardTests : TestContext
         };
 
         // Act
-        var cut = RenderComponent<EventCard>(parameters => parameters
+        var cut = Render<EventCard>(parameters => parameters
             .Add(p => p.Event, testEvent));
 
         // Assert
@@ -73,7 +73,7 @@ public class EventCardTests : TestContext
         };
 
         // Act
-        var cut = RenderComponent<EventCard>(parameters => parameters
+        var cut = Render<EventCard>(parameters => parameters
             .Add(p => p.Event, testEvent));
 
         // Assert

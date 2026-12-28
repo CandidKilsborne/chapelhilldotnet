@@ -24,8 +24,15 @@ public class SimpleAuthenticationService : IAuthenticationService
         // Simple validation - in production, use proper authentication
         if (username == AdminUsername && password == AdminPassword)
         {
-            await _jsRuntime.InvokeVoidAsync("localStorage.setItem", AuthTokenKey, "authenticated");
-            await _jsRuntime.InvokeVoidAsync("localStorage.setItem", UsernameKey, username);
+            try
+            {
+                await _jsRuntime.InvokeVoidAsync("localStorage.setItem", UsernameKey, username);
+                await _jsRuntime.InvokeVoidAsync("localStorage.setItem", AuthTokenKey, "authenticated");
+            }
+            catch (JSException ex)
+            {
+                throw new InvalidOperationException("Unable to save the login state in browser storage.", ex);
+            }
             return true;
         }
         return false;
@@ -33,8 +40,15 @@ public class SimpleAuthenticationService : IAuthenticationService
 
     public async Task LogoutAsync()
     {
-        await _jsRuntime.InvokeVoidAsync("localStorage.removeItem", AuthTokenKey);
-        await _jsRuntime.InvokeVoidAsync("localStorage.removeItem", UsernameKey);
+        try
+        {
+            await _jsRuntime.InvokeVoidAsync("localStorage.removeItem", AuthTokenKey);
+            await _jsRuntime.InvokeVoidAsync("localStorage.removeItem", UsernameKey);
+        }
+        catch (JSException ex)
+        {
+            throw new InvalidOperationException("Unable to clear the login state from browser storage.", ex);
+        }
     }
 
     public async Task<bool> IsAuthenticatedAsync()

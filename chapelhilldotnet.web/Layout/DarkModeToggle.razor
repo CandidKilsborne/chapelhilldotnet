@@ -1,4 +1,5 @@
 @inject IJSRuntime JsRuntime
+@inject ILogger<DarkModeToggle> Logger
 
 <button @onclick="ToggleDarkMode"
         type="button"
@@ -52,8 +53,15 @@
             return;
         }
 
-        var theme = await JsRuntime.InvokeAsync<string?>("themePreference.get");
-        IsDarkMode = string.Equals(theme, "dark", StringComparison.OrdinalIgnoreCase);
+        try
+        {
+            var theme = await JsRuntime.InvokeAsync<string?>("themePreference.get");
+            IsDarkMode = string.Equals(theme, "dark", StringComparison.OrdinalIgnoreCase);
+        }
+        catch (JSException ex)
+        {
+            Logger.LogWarning(ex, "Unable to load the theme preference.");
+        }
         isInteractive = true;
         StateHasChanged();
     }
@@ -61,6 +69,13 @@
     private async Task ToggleDarkMode()
     {
         IsDarkMode = !IsDarkMode;
-        await JsRuntime.InvokeVoidAsync("themePreference.set", IsDarkMode ? "dark" : "light");
+        try
+        {
+            await JsRuntime.InvokeVoidAsync("themePreference.set", IsDarkMode ? "dark" : "light");
+        }
+        catch (JSException ex)
+        {
+            Logger.LogWarning(ex, "Unable to update the theme preference.");
+        }
     }
 }

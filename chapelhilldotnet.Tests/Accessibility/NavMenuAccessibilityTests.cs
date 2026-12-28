@@ -6,7 +6,7 @@ namespace chapelhilldotnet.Tests.Accessibility;
 /// <summary>
 /// Accessibility tests for the NavMenu component to ensure WCAG 2.1 AA compliance
 /// </summary>
-public class NavMenuAccessibilityTests : TestContext
+public class NavMenuAccessibilityTests : BunitContext
 {
     public NavMenuAccessibilityTests()
     {
@@ -17,7 +17,7 @@ public class NavMenuAccessibilityTests : TestContext
     public void NavMenu_UsesButtonInsteadOfCheckbox()
     {
         // Act
-        var cut = RenderComponent<NavMenu>();
+        var cut = Render<NavMenu>();
 
         // Assert
         var button = cut.Find("button.site-nav-toggle");
@@ -31,7 +31,7 @@ public class NavMenuAccessibilityTests : TestContext
     public void NavMenu_ToggleButtonHasTypeAttribute()
     {
         // Act
-        var cut = RenderComponent<NavMenu>();
+        var cut = Render<NavMenu>();
 
         // Assert
         var button = cut.Find("button.site-nav-toggle");
@@ -42,7 +42,7 @@ public class NavMenuAccessibilityTests : TestContext
     public void NavMenu_ToggleButtonHasAriaLabel()
     {
         // Act
-        var cut = RenderComponent<NavMenu>();
+        var cut = Render<NavMenu>();
 
         // Assert
         var button = cut.Find("button.site-nav-toggle");
@@ -55,7 +55,7 @@ public class NavMenuAccessibilityTests : TestContext
     public void NavMenu_ToggleButtonHasAriaExpanded()
     {
         // Act
-        var cut = RenderComponent<NavMenu>();
+        var cut = Render<NavMenu>();
 
         // Assert
         var button = cut.Find("button.site-nav-toggle");
@@ -68,7 +68,7 @@ public class NavMenuAccessibilityTests : TestContext
     public void NavMenu_AriaExpandedReflectsMenuState()
     {
         // Act
-        var cut = RenderComponent<NavMenu>();
+        var cut = Render<NavMenu>();
         var button = cut.Find("button.site-nav-toggle");
 
         // Assert - Initially collapsed, so aria-expanded should be "false"
@@ -91,7 +91,7 @@ public class NavMenuAccessibilityTests : TestContext
     public void NavMenu_ToggleButtonHasAriaControls()
     {
         // Act
-        var cut = RenderComponent<NavMenu>();
+        var cut = Render<NavMenu>();
 
         // Assert
         var button = cut.Find("button.site-nav-toggle");
@@ -103,7 +103,7 @@ public class NavMenuAccessibilityTests : TestContext
     public void NavMenu_NavigationHasMatchingId()
     {
         // Act
-        var cut = RenderComponent<NavMenu>();
+        var cut = Render<NavMenu>();
 
         // Assert
         var nav = cut.Find("#main-navigation");
@@ -114,7 +114,7 @@ public class NavMenuAccessibilityTests : TestContext
     public void NavMenu_NavigationHasAriaLabel()
     {
         // Act
-        var cut = RenderComponent<NavMenu>();
+        var cut = Render<NavMenu>();
 
         // Assert
         var nav = cut.Find("nav");
@@ -127,7 +127,7 @@ public class NavMenuAccessibilityTests : TestContext
     public void NavMenu_TogglingChangesAriaExpandedState()
     {
         // Act
-        var cut = RenderComponent<NavMenu>();
+        var cut = Render<NavMenu>();
         var button = cut.Find("button.site-nav-toggle");
 
         // Get initial state
@@ -147,7 +147,7 @@ public class NavMenuAccessibilityTests : TestContext
     public void NavMenu_TogglingChangesCssClasses()
     {
         // Act
-        var cut = RenderComponent<NavMenu>();
+        var cut = Render<NavMenu>();
         var navContainer = cut.Find("#main-navigation");
         var button = cut.Find("button.site-nav-toggle");
 
@@ -168,7 +168,7 @@ public class NavMenuAccessibilityTests : TestContext
     public void NavMenu_IconsHaveAriaHidden()
     {
         // Act
-        var cut = RenderComponent<NavMenu>();
+        var cut = Render<NavMenu>();
 
         // Assert - Theme toggle SVG icons inside the nav should have aria-hidden
         var markup = cut.Markup;
@@ -179,7 +179,7 @@ public class NavMenuAccessibilityTests : TestContext
     public void NavMenu_AllNavLinksAreKeyboardAccessible()
     {
         // Act
-        var cut = RenderComponent<NavMenu>();
+        var cut = Render<NavMenu>();
 
         // Assert
         var navLinks = cut.FindAll(".site-nav__link");
@@ -196,7 +196,7 @@ public class NavMenuAccessibilityTests : TestContext
     public void NavMenu_StartsInCollapsedState()
     {
         // Act
-        var cut = RenderComponent<NavMenu>();
+        var cut = Render<NavMenu>();
         var button = cut.Find("button.site-nav-toggle");
 
         // Assert - Menu starts collapsed, aria-expanded should be "false"
@@ -208,7 +208,7 @@ public class NavMenuAccessibilityTests : TestContext
     public void NavMenu_ContainsTogglerBars()
     {
         // Act
-        var cut = RenderComponent<NavMenu>();
+        var cut = Render<NavMenu>();
 
         // Assert
         var togglerBars = cut.FindAll(".site-nav-toggle__bar");

@@ -4,7 +4,7 @@ using chapelhilldotnet.web.Models;
 
 namespace chapelhilldotnet.Tests.Components;
 
-public class OrganizerCardTests : TestContext
+public class OrganizerCardTests : BunitContext
 {
     [Fact]
     public void OrganizerCard_RendersOrganizerName()
@@ -21,7 +21,7 @@ public class OrganizerCardTests : TestContext
         };
 
         // Act
-        var cut = RenderComponent<OrganizerCard>(parameters => parameters
+        var cut = Render<OrganizerCard>(parameters => parameters
             .Add(p => p.Organizer, testOrganizer));
 
         // Assert
@@ -44,7 +44,7 @@ public class OrganizerCardTests : TestContext
         };
 
         // Act
-        var cut = RenderComponent<OrganizerCard>(parameters => parameters
+        var cut = Render<OrganizerCard>(parameters => parameters
             .Add(p => p.Organizer, testOrganizer));
 
         // Assert
@@ -67,7 +67,7 @@ public class OrganizerCardTests : TestContext
         };
 
         // Act
-        var cut = RenderComponent<OrganizerCard>(parameters => parameters
+        var cut = Render<OrganizerCard>(parameters => parameters
             .Add(p => p.Organizer, testOrganizer));
 
         // Assert
@@ -91,7 +91,7 @@ public class OrganizerCardTests : TestContext
         };
 
         // Act
-        var cut = RenderComponent<OrganizerCard>(parameters => parameters
+        var cut = Render<OrganizerCard>(parameters => parameters
             .Add(p => p.Organizer, testOrganizer));
 
         // Assert
@@ -114,7 +114,7 @@ public class OrganizerCardTests : TestContext
         };
 
         // Act
-        var cut = RenderComponent<OrganizerCard>(parameters => parameters
+        var cut = Render<OrganizerCard>(parameters => parameters
             .Add(p => p.Organizer, testOrganizer));
 
         // Assert
@@ -137,7 +137,7 @@ public class OrganizerCardTests : TestContext
         };
 
         // Act
-        var cut = RenderComponent<OrganizerCard>(parameters => parameters
+        var cut = Render<OrganizerCard>(parameters => parameters
             .Add(p => p.Organizer, testOrganizer));
 
         // Assert

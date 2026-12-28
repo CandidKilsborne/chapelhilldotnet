@@ -7,7 +7,7 @@ namespace chapelhilldotnet.Tests.Accessibility;
 /// <summary>
 /// Accessibility tests for the EventCard component to ensure WCAG 2.1 AA compliance
 /// </summary>
-public class EventCardAccessibilityTests : TestContext
+public class EventCardAccessibilityTests : BunitContext
 {
     [Fact]
     public void EventCard_UsesSemanticArticleElement()
@@ -23,7 +23,7 @@ public class EventCardAccessibilityTests : TestContext
         };
 
         // Act
-        var cut = RenderComponent<EventCard>(parameters => parameters
+        var cut = Render<EventCard>(parameters => parameters
             .Add(p => p.Event, testEvent));
 
         // Assert
@@ -45,7 +45,7 @@ public class EventCardAccessibilityTests : TestContext
         };
 
         // Act
-        var cut = RenderComponent<EventCard>(parameters => parameters
+        var cut = Render<EventCard>(parameters => parameters
             .Add(p => p.Event, testEvent));
 
         // Assert
@@ -69,7 +69,7 @@ public class EventCardAccessibilityTests : TestContext
         };
 
         // Act
-        var cut = RenderComponent<EventCard>(parameters => parameters
+        var cut = Render<EventCard>(parameters => parameters
             .Add(p => p.Event, testEvent));
 
         // Assert - event details use dl/dt/dd semantic structure for screen readers
@@ -95,7 +95,7 @@ public class EventCardAccessibilityTests : TestContext
         };
 
         // Act
-        var cut = RenderComponent<EventCard>(parameters => parameters
+        var cut = Render<EventCard>(parameters => parameters
             .Add(p => p.Event, testEvent));
 
         // Assert
@@ -121,7 +121,7 @@ public class EventCardAccessibilityTests : TestContext
         };
 
         // Act
-        var cut = RenderComponent<EventCard>(parameters => parameters
+        var cut = Render<EventCard>(parameters => parameters
             .Add(p => p.Event, testEvent));
 
         // Assert

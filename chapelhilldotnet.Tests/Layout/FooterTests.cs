@@ -3,13 +3,13 @@ using chapelhilldotnet.web.Layout;
 
 namespace chapelhilldotnet.Tests.Layout;
 
-public class FooterTests : TestContext
+public class FooterTests : BunitContext
 {
     [Fact]
     public void Footer_RendersFooterElement()
     {
         // Act
-        var cut = RenderComponent<Footer>();
+        var cut = Render<Footer>();
 
         // Assert
         var footer = cut.Find("footer");
@@ -20,7 +20,7 @@ public class FooterTests : TestContext
     public void Footer_DisplaysCopyright()
     {
         // Act
-        var cut = RenderComponent<Footer>();
+        var cut = Render<Footer>();
 
         // Assert
         var copyrightText = cut.Find("footer").TextContent;
@@ -33,7 +33,7 @@ public class FooterTests : TestContext
     public void Footer_DisplaysCurrentYear()
     {
         // Act
-        var cut = RenderComponent<Footer>();
+        var cut = Render<Footer>();
         var currentYear = DateTime.Now.Year.ToString();
 
         // Assert
@@ -45,7 +45,7 @@ public class FooterTests : TestContext
     public void Footer_DisplaysTagline()
     {
         // Act
-        var cut = RenderComponent<Footer>();
+        var cut = Render<Footer>();
 
         // Assert
         var footerText = cut.Find("footer").TextContent;
@@ -57,7 +57,7 @@ public class FooterTests : TestContext
     public void Footer_HasExploreSection()
     {
         // Act
-        var cut = RenderComponent<Footer>();
+        var cut = Render<Footer>();
 
         // Assert
         var exploreSection = cut.FindAll("h3").FirstOrDefault(h => h.TextContent.Contains("Explore"));
@@ -71,7 +71,7 @@ public class FooterTests : TestContext
     public void Footer_HasCorrectId()
     {
         // Act
-        var cut = RenderComponent<Footer>();
+        var cut = Render<Footer>();
 
         // Assert
         var footer = cut.Find("footer");

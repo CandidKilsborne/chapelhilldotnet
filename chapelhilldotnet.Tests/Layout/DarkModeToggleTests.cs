@@ -1,10 +1,36 @@
 using Bunit;
 using chapelhilldotnet.web.Layout;
+using Microsoft.JSInterop;
 
 namespace chapelhilldotnet.Tests.Layout;
 
-public class DarkModeToggleTests : TestContext
+public class DarkModeToggleTests : BunitContext
 {
+    [Fact]
+    public void DarkModeToggle_WhenSavingThemeFails_RemainsUsable()
+    {
+        JSInterop.Mode = JSRuntimeMode.Loose;
+        JSInterop.SetupVoid("themePreference.set", _ => true)
+            .SetException(new JSException("Storage unavailable"));
+        var cut = Render<DarkModeToggle>();
+
+        cut.Find("button").Click();
+
+        Assert.Equal("true", cut.Find("button").GetAttribute("aria-pressed"));
+    }
+
+    [Fact]
+    public void DarkModeToggle_WhenLoadingThemeFails_DefaultsToLight()
+    {
+        JSInterop.Mode = JSRuntimeMode.Loose;
+        JSInterop.Setup<string?>("themePreference.get", _ => true)
+            .SetException(new JSException("Storage unavailable"));
+
+        var cut = Render<DarkModeToggle>();
+
+        Assert.Equal("false", cut.Find("button").GetAttribute("aria-pressed"));
+    }
+
     [Fact]
     public void DarkModeToggle_RendersButton()
     {
@@ -12,7 +38,7 @@ public class DarkModeToggleTests : TestContext
         JSInterop.Mode = JSRuntimeMode.Loose;
 
         // Act
-        var cut = RenderComponent<DarkModeToggle>();
+        var cut = Render<DarkModeToggle>();
 
         // Assert
         var button = cut.Find("button");
@@ -26,7 +52,7 @@ public class DarkModeToggleTests : TestContext
         JSInterop.Mode = JSRuntimeMode.Loose;
 
         // Act
-        var cut = RenderComponent<DarkModeToggle>();
+        var cut = Render<DarkModeToggle>();
 
         // Assert
         var button = cut.Find("button");
@@ -44,7 +70,7 @@ public class DarkModeToggleTests : TestContext
         JSInterop.Mode = JSRuntimeMode.Loose;
 
         // Act
-        var cut = RenderComponent<DarkModeToggle>();
+        var cut = Render<DarkModeToggle>();
 
         // Assert
         var svgPath = cut.Find("svg path");
@@ -56,7 +82,7 @@ public class DarkModeToggleTests : TestContext
     {
         // Arrange
         JSInterop.Mode = JSRuntimeMode.Loose;
-        var cut = RenderComponent<DarkModeToggle>();
+        var cut = Render<DarkModeToggle>();
         var button = cut.Find("button");
 
         // Act

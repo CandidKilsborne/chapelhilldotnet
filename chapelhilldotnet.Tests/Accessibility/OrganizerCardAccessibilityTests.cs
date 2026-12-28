@@ -7,7 +7,7 @@ namespace chapelhilldotnet.Tests.Accessibility;
 /// <summary>
 /// Accessibility tests for the OrganizerCard component to ensure WCAG 2.1 AA compliance
 /// </summary>
-public class OrganizerCardAccessibilityTests : TestContext
+public class OrganizerCardAccessibilityTests : BunitContext
 {
     [Fact]
     public void OrganizerCard_UsesSemanticArticleElement()
@@ -25,7 +25,7 @@ public class OrganizerCardAccessibilityTests : TestContext
         };
 
         // Act
-        var cut = RenderComponent<OrganizerCard>(parameters => parameters
+        var cut = Render<OrganizerCard>(parameters => parameters
             .Add(p => p.Organizer, organizer));
 
         // Assert
@@ -49,7 +49,7 @@ public class OrganizerCardAccessibilityTests : TestContext
         };
 
         // Act
-        var cut = RenderComponent<OrganizerCard>(parameters => parameters
+        var cut = Render<OrganizerCard>(parameters => parameters
             .Add(p => p.Organizer, organizer));
 
         // Assert
@@ -73,7 +73,7 @@ public class OrganizerCardAccessibilityTests : TestContext
         };
 
         // Act
-        var cut = RenderComponent<OrganizerCard>(parameters => parameters
+        var cut = Render<OrganizerCard>(parameters => parameters
             .Add(p => p.Organizer, organizer));
 
         // Assert
@@ -98,7 +98,7 @@ public class OrganizerCardAccessibilityTests : TestContext
         };
 
         // Act
-        var cut = RenderComponent<OrganizerCard>(parameters => parameters
+        var cut = Render<OrganizerCard>(parameters => parameters
             .Add(p => p.Organizer, organizer));
 
         // Assert
@@ -122,7 +122,7 @@ public class OrganizerCardAccessibilityTests : TestContext
         };
 
         // Act
-        var cut = RenderComponent<OrganizerCard>(parameters => parameters
+        var cut = Render<OrganizerCard>(parameters => parameters
             .Add(p => p.Organizer, organizer));
 
         // Assert
@@ -150,7 +150,7 @@ public class OrganizerCardAccessibilityTests : TestContext
         };
 
         // Act
-        var cut = RenderComponent<OrganizerCard>(parameters => parameters
+        var cut = Render<OrganizerCard>(parameters => parameters
             .Add(p => p.Organizer, organizer));
 
         // Assert
@@ -172,7 +172,7 @@ public class OrganizerCardAccessibilityTests : TestContext
         };
 
         // Act
-        var cut = RenderComponent<OrganizerCard>(parameters => parameters
+        var cut = Render<OrganizerCard>(parameters => parameters
             .Add(p => p.Organizer, organizer));
 
         // Assert

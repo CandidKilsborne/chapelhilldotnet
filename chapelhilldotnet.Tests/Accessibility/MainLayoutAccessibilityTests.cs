@@ -6,7 +6,7 @@ namespace chapelhilldotnet.Tests.Accessibility;
 /// <summary>
 /// Accessibility tests for MainLayout component to ensure WCAG 2.1 AA compliance
 /// </summary>
-public class MainLayoutAccessibilityTests : TestContext
+public class MainLayoutAccessibilityTests : BunitContext
 {
     public MainLayoutAccessibilityTests()
     {
@@ -17,7 +17,7 @@ public class MainLayoutAccessibilityTests : TestContext
     public void MainLayout_MainContentHasMatchingId()
     {
         // Act
-        var cut = RenderComponent<MainLayout>();
+        var cut = Render<MainLayout>();
 
         // Assert
         var main = cut.Find("#main-content");
@@ -28,7 +28,7 @@ public class MainLayoutAccessibilityTests : TestContext
     public void MainLayout_MainHasRoleAttribute()
     {
         // Act
-        var cut = RenderComponent<MainLayout>();
+        var cut = Render<MainLayout>();
 
         // Assert
         var main = cut.Find("main");
@@ -39,7 +39,7 @@ public class MainLayoutAccessibilityTests : TestContext
     public void MainLayout_MainHasAriaLabel()
     {
         // Act
-        var cut = RenderComponent<MainLayout>();
+        var cut = Render<MainLayout>();
 
         // Assert
         var main = cut.Find("main");
@@ -52,7 +52,7 @@ public class MainLayoutAccessibilityTests : TestContext
     public void MainLayout_UsesSemanticMainElement()
     {
         // Act
-        var cut = RenderComponent<MainLayout>();
+        var cut = Render<MainLayout>();
 
         // Assert
         var main = cut.Find("main");
@@ -64,7 +64,7 @@ public class MainLayoutAccessibilityTests : TestContext
     public void MainLayout_UsesPageShellWrapper()
     {
         // Act
-        var cut = RenderComponent<MainLayout>();
+        var cut = Render<MainLayout>();
 
         // Assert - the layout uses a site-shell div as the top-level wrapper
         var shell = cut.Find(".site-shell");
@@ -75,7 +75,7 @@ public class MainLayoutAccessibilityTests : TestContext
     public void MainLayout_IncludesFooter()
     {
         // Act
-        var cut = RenderComponent<MainLayout>();
+        var cut = Render<MainLayout>();
 
         // Assert
         var footer = cut.Find("footer");
@@ -87,7 +87,7 @@ public class MainLayoutAccessibilityTests : TestContext
     public void MainLayout_HasProperLandmarkStructure()
     {
         // Act
-        var cut = RenderComponent<MainLayout>();
+        var cut = Render<MainLayout>();
 
         // Assert
         var main = cut.Find("main[role='main']");

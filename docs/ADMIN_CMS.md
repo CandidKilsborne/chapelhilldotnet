@@ -2,11 +2,13 @@
 
 ## Overview
 
-This Content Management System (CMS) provides a secure administrative interface for managing events in the Chapel Hill .NET & Azure Meetup website. The CMS is built with Blazor WebAssembly and is fully compatible with Azure Static Web Apps.
+This demonstration CMS provides a browser-local interface for managing events in the Chapel Hill .NET & Azure Meetup website.
+
+**Not secure for production:** Credentials are hard-coded in client-side code, and the authentication state is stored in browser LocalStorage. Anyone with access to the application can inspect or bypass these checks. Event changes are local to each browser and are not shared with other visitors.
 
 ## Features
 
-- **Secure Authentication**: Username and password protected admin area
+- **Demo Login**: Client-side username and password check
 - **Event Management**: Complete CRUD (Create, Read, Update, Delete) operations for events
 - **Responsive Design**: Works seamlessly on desktop, tablet, and mobile devices
 - **Data Persistence**: Events are stored locally in the browser (LocalStorage)
@@ -17,7 +19,7 @@ This Content Management System (CMS) provides a secure administrative interface 
 ### Accessing the CMS
 
 1. Navigate to `/admin/login` in your browser
-2. Enter the admin credentials:
+2. Enter the demonstration credentials:
    - **Username**: `admin`
    - **Password**: `Chapel2024!`
 3. Click "Sign In"
@@ -83,17 +85,16 @@ The CMS is built using:
 
 ### Security
 
-- Simple authentication using LocalStorage tokens
-- Admin routes are protected and redirect to login if not authenticated
+- Authentication checks and credentials run entirely in the browser and do not provide access control
+- Admin routes redirect to login when the local authentication marker is absent
 - Confirmation dialogs prevent accidental deletions
 
 ## Production Deployment Recommendations
 
-For production use with Azure Static Web Apps, consider these enhancements:
+Before any production use, replace the demonstration authentication and browser-local storage with server-side access control and shared storage.
 
 ### Authentication
-- **Azure AD B2C**: Implement enterprise-grade authentication
-- **Azure Static Web Apps Authentication**: Use built-in authentication providers
+- **Server-side authentication and authorization**: Enforce access checks on a trusted backend
 - **Multi-Factor Authentication**: Add an extra layer of security
 
 ### Data Persistence
@@ -111,7 +112,7 @@ For production use with Azure Static Web Apps, consider these enhancements:
 ## Troubleshooting
 
 ### Can't Log In
-- Verify you're using the correct credentials: `admin` / `Chapel2024!`
+- Verify you're using the demonstration credentials listed above
 - Clear your browser's LocalStorage and try again
 - Check browser console for JavaScript errors
 

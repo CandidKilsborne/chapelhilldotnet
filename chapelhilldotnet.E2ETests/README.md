@@ -16,26 +16,14 @@ pwsh bin/Debug/net9.0/playwright.ps1 install
 
 ## Running the Tests
 
-### Option 1: With the application running separately
-
-1. Start the application in one terminal:
+From the repository root, start the application with the HTTPS profile in one terminal:
 ```bash
-cd chapelhilldotnet.web
-dotnet run
+dotnet run --project chapelhilldotnet.web/chapelhilldotnet.web.csproj --launch-profile https
 ```
 
-2. Run the E2E tests in another terminal:
+Run the tests from the repository root in another terminal:
 ```bash
-cd chapelhilldotnet.E2ETests
-dotnet test
-```
-
-### Option 2: Using the test script (recommended)
-
-From the root directory:
-```bash
-# Start app and run tests
-./scripts/run-e2e-tests.sh
+dotnet test chapelhilldotnet.E2ETests/chapelhilldotnet.E2ETests.csproj
 ```
 
 ## Test Structure
@@ -46,7 +34,7 @@ From the root directory:
 
 ## Configuration
 
-The tests are configured to run against `http://localhost:5000` by default. You can change this in each test file if your application runs on a different port.
+The tests use `https://localhost:7105`, configured in `BlazorPageTest.cs`. The setup fixture attempts to start the application if it is not already reachable. Trust the .NET development HTTPS certificate if necessary.
 
 ## Debugging Tests
 

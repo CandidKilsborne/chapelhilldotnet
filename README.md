@@ -2,6 +2,8 @@
 
 A modern Blazor WebAssembly application for the Chapel Hill .NET User Group community.
 
+**Status:** This site is no longer hosted. The repository is retained for reference.
+
 ## Project Overview
 
 This is a static website built with Blazor WebAssembly and styled with Tailwind CSS. The site showcases:
@@ -13,7 +15,7 @@ This is a static website built with Blazor WebAssembly and styled with Tailwind 
 
 ## Technology Stack
 
-- **.NET 9.0**: Latest .NET framework
+- **.NET 9.0**: Unsupported; an upgrade to a supported .NET version is pending
 - **Blazor WebAssembly**: Client-side web application framework
 - **Tailwind CSS**: Utility-first CSS framework
 - **Blazicons**: Icon libraries (FontAwesome, Lucide, Devicon)
@@ -112,19 +114,19 @@ The application includes a comprehensive dark mode toggle that:
 dotnet build
 
 # Run in development mode
-dotnet run
+dotnet run --project chapelhilldotnet.web/chapelhilldotnet.web.csproj
 
-# Run unit tests
+# Run all tests (see E2E prerequisites below)
 dotnet test
 
 # Run unit tests only
 dotnet test chapelhilldotnet.Tests/chapelhilldotnet.Tests.csproj
 
-# Run E2E tests (requires app to be running)
+# Run E2E tests (see prerequisites below)
 dotnet test chapelhilldotnet.E2ETests/chapelhilldotnet.E2ETests.csproj
 
-# Publish for production
-dotnet publish -c Release
+# Build the site for distribution
+dotnet publish chapelhilldotnet.web/chapelhilldotnet.web.csproj -c Release
 ```
 
 ## Testing
@@ -157,16 +159,17 @@ dotnet build
 pwsh bin/Debug/net9.0/playwright.ps1 install
 ```
 
-**Running E2E Tests:**
+**Running E2E Tests:** From the repository root, start the HTTPS profile in one terminal:
 ```bash
-# Start the application in one terminal
-cd chapelhilldotnet.web
-dotnet run
-
-# Run E2E tests in another terminal
-cd chapelhilldotnet.E2ETests
-dotnet test
+dotnet run --project chapelhilldotnet.web/chapelhilldotnet.web.csproj --launch-profile https
 ```
+
+Then run the tests in another terminal:
+```bash
+dotnet test chapelhilldotnet.E2ETests/chapelhilldotnet.E2ETests.csproj
+```
+
+The tests use `https://localhost:7105`; a trusted .NET development HTTPS certificate may be required.
 
 **Test Coverage:**
 - **Navigation Tests**: Page routing, links, and navigation flows
@@ -206,3 +209,7 @@ When contributing to this project:
 - **Images**: lowercase with underscores
 
 This structure and these conventions help maintain code quality and make the project more maintainable for the community.
+
+## License
+
+The project is available under the [MIT License](LICENSE).

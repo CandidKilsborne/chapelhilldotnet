@@ -15,7 +15,7 @@ This is a static website built with Blazor WebAssembly and styled with Tailwind 
 
 ## Technology Stack
 
-- **.NET 9.0**: Unsupported; an upgrade to a supported .NET version is pending
+- **.NET 11.0**: SDK 11.0.100 or later in the 11.0 feature bands
 - **Blazor WebAssembly**: Client-side web application framework
 - **Tailwind CSS**: Utility-first CSS framework
 - **Blazicons**: Icon libraries (FontAwesome, Lucide, Devicon)
@@ -156,7 +156,7 @@ The project uses **Playwright** for end-to-end testing. E2E tests are located in
 # Install Playwright browsers (first time only)
 cd chapelhilldotnet.E2ETests
 dotnet build
-pwsh bin/Debug/net9.0/playwright.ps1 install
+pwsh bin/Debug/net11.0/playwright.ps1 install
 ```
 
 **Running E2E Tests:** From the repository root, start the HTTPS profile in one terminal:

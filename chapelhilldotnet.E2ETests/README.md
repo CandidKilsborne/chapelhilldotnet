@@ -11,7 +11,7 @@ Before running the tests, you need to:
 ```bash
 cd chapelhilldotnet.E2ETests
 dotnet build
-pwsh bin/Debug/net9.0/playwright.ps1 install
+pwsh bin/Debug/net11.0/playwright.ps1 install
 ```
 
 ## Running the Tests
@@ -46,6 +46,6 @@ HEADED=1 dotnet test
 ## Troubleshooting
 
 If tests fail with browser errors:
-1. Ensure Playwright browsers are installed: `pwsh bin/Debug/net9.0/playwright.ps1 install`
+1. Ensure Playwright browsers are installed: `pwsh bin/Debug/net11.0/playwright.ps1 install`
 2. Check that the application is running on the correct port
 3. Verify no firewall is blocking localhost connections
